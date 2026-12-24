@@ -37,7 +37,10 @@ export default async function Page({ params }: { params: Params }) {
         {route.page === 'about' && <About lang={lang} />}
         {route.page === 'post' && <PostPage lang={lang} post={route.post} />}
       </main>
-      <footer className="pt-18 pb-24 text-[15px] text-muted">Sutisna.com</footer>
+      <footer className="flex flex-wrap justify-between gap-x-6 gap-y-1 pt-18 pb-24 text-[15px] text-muted">
+        <span>Sutisna.com</span>
+        <a href="https://sawala.cloud" className="text-muted hover:text-text">Powered by Sawala Cloud</a>
+      </footer>
     </>
   )
 }
