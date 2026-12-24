@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../archive"; /* the old site */
 
 /* Design values from the approved design (spec 002). */
 :root {
