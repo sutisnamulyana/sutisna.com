@@ -2,4 +2,10 @@ node_modules
 .DS_Store
 dev
 .cache
-public
+.env*
+!.env.example
+.next
+out
+.content
+next-env.d.ts
+*.tsbuildinfo
