@@ -1,6 +1,5 @@
 {
   "slug": "sutisna",
-  "org": "sutisna-com",
   "project": "sutisnacom",
   "build": { "outputDir": "out", "static": true }
 }

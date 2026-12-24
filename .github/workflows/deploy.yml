@@ -1,0 +1,36 @@
+name: Deploy
+
+# Run by hand after publishing, editing or unpublishing posts in Kontena:
+# Actions > Deploy > Run workflow.
+on:
+  workflow_dispatch:
+  push: # temporary, for testing before this file is on main
+    branches: [migrate-sawala]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Fails if Kontena is down or returns no posts, so nothing is deployed.
+      - run: npm run build
+        env:
+          KONTENA_PROJECT_ID: ${{ secrets.KONTENA_PROJECT_ID }}
+          KONTENA_API_KEY: ${{ secrets.KONTENA_API_KEY }}
+      - run: npx --no-install kodena deploy --static --org sutisna-com --project sutisnacom --token "$KODENA_TOKEN"
+        env:
+          KODENA_TOKEN: ${{ secrets.KODENA_TOKEN }}
