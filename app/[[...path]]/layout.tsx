@@ -23,6 +23,8 @@ export default async function RootLayout({ children, params }: { children: React
       <head>
         {path.length === 0 && <script dangerouslySetInnerHTML={{ __html: DETECT_LANGUAGE }} />}
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
+        {/* No favicon for now; this stops browsers from asking for /favicon.ico. */}
+        <link rel="icon" href="data:," />
         <link rel="preload" href="/fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: ANALYTICS }} />
       </head>
