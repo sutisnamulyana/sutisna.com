@@ -4,8 +4,6 @@ name: Deploy
 # Actions > Deploy > Run workflow.
 on:
   workflow_dispatch:
-  push: # temporary, for testing before this file is on main
-    branches: [migrate-sawala]
 
 permissions:
   contents: read
