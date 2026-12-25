@@ -11,7 +11,7 @@ interface Entry {
 
 export interface Version {
   lang: Lang
-  path: string
+  slug: string
   title: string
   html: string
   cover: string | null
@@ -30,20 +30,11 @@ const dayInSweden = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockho
 function load(): Post[] {
   const entries: Entry[] = JSON.parse(readFileSync('.content/posts.json', 'utf8'))
   const shown = entries.filter(e => (SHOWN as readonly string[]).includes(e._row.locale))
-  const pathOf = (e: Entry) => href(e._row.locale as Lang, `post-${e._row.slug}`)
-
-  // Old absolute links (sutisna.com/post-x.html) point straight at the new address.
-  const newPath = new Map<string, string>()
-  for (const e of shown) if (!newPath.has(e._row.slug) || e._row.id === e._row.documentId) newPath.set(e._row.slug, pathOf(e))
-  const render = (html: string) => embed(html)
-    .replace(/href="https?:\/\/(?:www\.)?sutisna\.com\/post-([^"#?]+?)(?:\.html)?"/g, (all, slug) => newPath.has(slug) ? `href="${newPath.get(slug)}"` : all)
-    .replace(/(href|src)="https?:\/\/(?:www\.)?sutisna\.com\/img\//g, '$1="/img/')
-
   const documents = Map.groupBy(shown, e => e._row.documentId)
   return [...documents.values()].map(group => {
     const first = group.find(e => e._row.id === e._row.documentId) ?? group[0]
     const versions = Object.fromEntries(group.map(e => [e._row.locale, {
-      lang: e._row.locale as Lang, path: pathOf(e), title: e.title, html: render(e.body ?? ''), cover: e.cover || first.cover || null,
+      lang: e._row.locale as Lang, slug: e._row.slug, title: e.title, html: embed(e.body ?? ''), cover: e.cover || first.cover || null,
     }])) as Post['versions']
     if (!TOPICS.includes(first.topic as Topic)) throw new Error(`Post "${first.title}" has no valid topic in Kontena`)
     return {
@@ -56,8 +47,19 @@ function load(): Post[] {
 /** All posts, newest first. */
 export const posts = load()
 
-/** The version to show in a list: the page's language if there is one, else the original. */
+/** The version to show on a site in this language: the translation if there is one, else the original. */
 export const versionFor = (post: Post, lang: Lang): Version => post.versions[lang] ?? post.original
+
+/** Address of a post with the menus in this language. Every post has one in each shown language. */
+export const pathFor = (post: Post, lang: Lang): string => href(lang, `post-${versionFor(post, lang).slug}`)
+
+const bySlug = new Map<string, Post>()
+for (const p of posts) for (const v of Object.values(p.versions)) if (!bySlug.has(v.slug) || v === p.original) bySlug.set(v.slug, p)
+
+/** Old absolute links (sutisna.com/post-x.html) point straight at the new address, in the language of the menus. */
+export const localLinks = (html: string, lang: Lang): string => html
+  .replace(/href="https?:\/\/(?:www\.)?sutisna\.com\/post-([^"#?]+?)(?:\.html)?"/g, (all, slug) => bySlug.has(slug) ? `href="${pathFor(bySlug.get(slug)!, lang)}"` : all)
+  .replace(/(href|src)="https?:\/\/(?:www\.)?sutisna\.com\/img\//g, '$1="/img/')
 
 /** A Spotify or YouTube link alone on a line becomes a player. */
 function embed(html: string): string {

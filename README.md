@@ -35,7 +35,7 @@ Built with [Next.js](https://nextjs.org) (static export), [Tailwind CSS](https:/
 
 ## Run it locally
 
-You need Node.js 22 or newer, and a Kontena project with a read key.
+You need Node.js 22.18 or newer, and a Kontena project with a read key.
 
 ```
 npm install

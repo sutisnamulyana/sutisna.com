@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Table of contents: beside the text on wide screens, a closed box above it on small ones. */
-export function Contents({ label, headings }: { label: string; headings: { id: string; text: string }[] }) {
+export function Contents({ label, lang, headings }: { label: string; lang?: string; headings: { id: string; text: string }[] }) {
   const [on, setOn] = useState(false)
   const [current, setCurrent] = useState(-1)
   const small = useRef<HTMLDetailsElement>(null)
@@ -19,7 +19,7 @@ export function Contents({ label, headings }: { label: string; headings: { id: s
     return () => { for (const e of events) removeEventListener(e, update) }
   }, [headings])
   const list = (onClick?: () => void) => (
-    <ol>{headings.map((h, i) => <li key={h.id}><a href={`#${h.id}`} aria-current={i === current || undefined} onClick={onClick}>{h.text}</a></li>)}</ol>
+    <ol lang={lang}>{headings.map((h, i) => <li key={h.id}><a href={`#${h.id}`} aria-current={i === current || undefined} onClick={onClick}>{h.text}</a></li>)}</ol>
   )
   return (
     <>

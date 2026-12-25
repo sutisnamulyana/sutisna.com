@@ -1,4 +1,4 @@
-import { posts, versionFor } from '@/lib/content'
+import { pathFor, posts, versionFor } from '@/lib/content'
 import { TEXTS, TOPICS, TOPIC_IMAGES, formatDate, href, type Lang } from '@/lib/i18n'
 
 export function Home({ lang }: { lang: Lang }) {
@@ -19,7 +19,7 @@ export function Home({ lang }: { lang: Lang }) {
               <img src={TOPIC_IMAGES[topic]} alt="" />
               <div>
                 <a className="topic" href={`${href(lang, 'blog')}#${topic}`}>{t.topics[topic]}</a>
-                <a className="title" href={v.path} lang={v.lang === lang ? undefined : v.lang}>{v.title}</a>
+                <a className="title" href={pathFor(post, lang)} lang={v.lang === lang ? undefined : v.lang}>{v.title}</a>
                 <time dateTime={post.day}>{formatDate(lang, post.day, 'short')}</time>
               </div>
             </li>

@@ -5,9 +5,8 @@ import { ThemeButton } from './ThemeButton'
 type Page = 'home' | 'blog' | 'about'
 const FILES: Record<Page, string> = { home: '', blog: 'blog', about: 'content' }
 
-export function Header({ lang, active, alternates }: { lang: Lang; active: Page; alternates: Partial<Record<Lang, string>> }) {
+export function Header({ lang, active, languages }: { lang: Lang; active: Page; languages: Partial<Record<Lang, string>> }) {
   const t = TEXTS[lang]
-  const languages = SHOWN.flatMap(l => alternates[l] ? [{ lang: l, name: TEXTS[l].name, href: alternates[l] }] : [])
   return (
     <header className="site">
       <a className="name" href={href(lang)}>Sutisna.com</a>
@@ -17,7 +16,7 @@ export function Header({ lang, active, alternates }: { lang: Lang; active: Page;
         ))}
       </nav>
       <div className="tools">
-        {languages.length > 1 && <LanguageMenu label={t.pickLanguage} current={lang} languages={languages} />}
+        <LanguageMenu label={t.pickLanguage} current={lang} languages={SHOWN.map(l => ({ lang: l, name: TEXTS[l].name, href: languages[l]! }))} />
         <ThemeButton dark={t.dark} light={t.light} />
       </div>
     </header>
