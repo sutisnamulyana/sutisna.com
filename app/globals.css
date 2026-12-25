@@ -72,14 +72,18 @@
   .langs nav a:hover { background: var(--line); }
   .langs nav a[aria-current] { font-weight: 600; }
   .share { position: relative; width: fit-content; margin-top: 48px; font-size: 16px; }
-  .share summary { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--text); line-height: 1.4; cursor: pointer; list-style: none; }
+  .share summary { display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--text); line-height: 1.4; cursor: pointer; list-style: none; }
   .share summary::-webkit-details-marker { display: none; }
-  .share summary::after { content: ""; width: 6px; height: 6px; border: solid; border-width: 1.5px 0 0 1.5px; transform: translateY(25%) rotate(45deg); }
   .share summary:hover { border-color: var(--muted); }
   .share summary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   /* Opens upwards: the button is often at the bottom of the screen. */
   .share div { position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 1; min-width: 180px; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px #0002; }
-  .share :is(a, button) { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .share :is(a, button) { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 5px; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .share ul { list-style: none; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); }
+  .share li { margin: 0; }
+  .share svg { flex: none; width: 16px; height: 16px; fill: currentColor; }
+  .share svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .share div svg { color: var(--muted); }
   .share :is(a, button):hover { background: var(--line); }
 
   h1, h2, h3, .site .name, .posts a, .topics .title, .adjacent b { font-family: var(--title); }
