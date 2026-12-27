@@ -16,7 +16,7 @@ export function Home({ lang }: { lang: Lang }) {
           const v = versionFor(post, lang)
           return (
             <li key={topic}>
-              <img src={TOPIC_IMAGES[topic]} alt="" />
+              <img src={v.cover ?? TOPIC_IMAGES[topic]} alt="" />
               <div>
                 <a className="topic" href={`${href(lang, 'blog')}#${topic}`}>{t.topics[topic]}</a>
                 <a className="title" href={pathFor(post, lang)} lang={v.lang === lang ? undefined : v.lang}>{v.title}</a>
