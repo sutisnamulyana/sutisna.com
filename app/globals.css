@@ -72,16 +72,18 @@
   .langs nav a:hover { background: var(--line); }
   .langs nav a[aria-current] { font-weight: 600; }
   /* Phones only: replaces the menu and the language dropdown. */
-  .burger { display: none; position: relative; font-size: 17px; }
+  .burger { display: none; font-size: 20px; }
   .burger summary { padding: 10px; border-radius: 8px; color: var(--text); cursor: pointer; list-style: none; }
   .burger summary::-webkit-details-marker { display: none; }
   .burger summary:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
   .burger svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
   .burger[open] .bars, .burger:not([open]) .cross { display: none; }
-  .burger div { position: absolute; right: 10px; top: 100%; z-index: 1; min-width: 200px; padding: 6px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px #0002; }
-  .burger nav + nav { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
-  .burger nav a { display: block; padding: 10px 12px; border-radius: 5px; }
+  /* From edge to edge: reaches over the page's 20px side padding. */
+  .burger div { position: absolute; inset: calc(100% - 24px) -20px auto; z-index: 2; padding: 8px 0 12px; background: var(--bg); border: solid var(--line); border-width: 1px 0; box-shadow: 0 12px 20px #0002; }
+  .burger nav + nav { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 17px; }
+  .burger nav a { display: block; padding: 11px 20px; }
   .burger nav a:hover { background: var(--line); }
+  .burger nav a:focus-visible { outline-offset: -4px; }
   .burger nav a[aria-current] { font-weight: 600; }
   .share { position: relative; width: fit-content; margin-top: 48px; font-size: 16px; }
   .share summary { display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 14px; border: 1px solid var(--line); border-radius: 99px; color: var(--text); line-height: 1.4; cursor: pointer; list-style: none; }
@@ -202,7 +204,7 @@
   @media (max-width: 680px) { .blog-head { grid-template: "title switch" "topics topics" / 1fr auto; } }
   @media (max-width: 560px) {
     .site .name { font-size: 26px; }
-    .site { align-items: center; padding: 16px 0 32px; }
+    .site { position: relative; align-items: center; padding: 16px 0 32px; }
     .menu, .langs { display: none; }
     .burger { display: block; margin-right: -10px; }
     .tools { align-items: center; gap: 4px; }
